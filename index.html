@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doação - IADM Mauriti</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes floatReverse {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(20px) rotate(-5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+        
+        @keyframes buttonPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        
+        .animate-fade-up { animation: fadeUp 0.7s ease forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.3s; }
+        .delay-3 { animation-delay: 0.45s; }
+        .delay-4 { animation-delay: 0.6s; }
+        .delay-5 { animation-delay: 0.75s; }
+        
+        .btn-pulse { animation: buttonPulse 0.3s ease-out; }
+        
+        /* Toast notification style */
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        /* Animated background elements */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.15;
+            animation-duration: 20s;
+            animation-iteration-count: infinite;
+            animation-timing-function: ease-in-out;
+        }
+        
+        .cross {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .dove {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.08;
+            animation: floatReverse 18s infinite ease-in-out;
+        }
+        
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: glowPulse 3s infinite;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: float 12s infinite ease-in-out;
+        }
+        
+        /* Gradiente fixo (sem movimento) */
+        .fixed-gradient {
+            background: linear-gradient(145deg, #0f0718 0%, #1a102c 25%, #2d1b4e 50%, #1a102c 75%, #0f0718 100%);
+        }
+    </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full min-h-screen flex items-center justify-center p-4 relative fixed-gradient" style="color: #fdf8ff;">
+  
+  <!-- Animated Background Elements -->
+  <div class="bg-animation">
+    <div class="floating-element cross" style="top: 10%; left: 5%; animation-duration: 22s;">✝️</div>
+    <div class="floating-element cross" style="bottom: 15%; right: 8%; animation-duration: 18s; animation-delay: -5s;">✝️</div>
+    <div class="floating-element cross" style="top: 50%; left: 85%; animation-duration: 20s; animation-delay: -2s;">✝️</div>
+    <div class="floating-element cross" style="top: 75%; left: 15%; animation-duration: 17s; animation-delay: -3s;">✝️</div>
+    <div class="floating-element dove" style="top: 20%; right: 10%; animation-duration: 25s;">🕊️</div>
+    <div class="floating-element dove" style="bottom: 25%; left: 7%; animation-duration: 21s; animation-delay: -3s;">🕊️</div>
+    <div class="floating-element dove" style="top: 60%; right: 20%; animation-duration: 19s; animation-delay: -1s;">🕊️</div>
+    <div class="floating-element heart" style="top: 70%; left: 12%; animation-duration: 17s;">❤️</div>
+    <div class="floating-element heart" style="top: 15%; right: 20%; animation-duration: 19s; animation-delay: -4s;">❤️</div>
+    <div class="floating-element heart" style="bottom: 10%; right: 30%; animation-duration: 16s; animation-delay: -2s;">❤️</div>
+    <div class="floating-element" style="top: 30%; left: 15%; font-size: 2rem; opacity: 0.08; animation: floatReverse 16s infinite;">🌟</div>
+    <div class="floating-element" style="bottom: 40%; right: 15%; font-size: 2rem; opacity: 0.08; animation: float 14s infinite;">✨</div>
+    <div class="floating-element" style="top: 80%; right: 25%; font-size: 1.8rem; opacity: 0.08; animation: floatReverse 20s infinite;">⭐</div>
+    <div class="floating-element" style="top: 45%; left: 90%; font-size: 1.5rem; opacity: 0.08; animation: float 13s infinite;">🌟</div>
+  </div>
+  
+  <!-- Stars -->
+  <script>
+    for(let i = 0; i < 60; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 5 + 's';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.querySelector('.bg-animation').appendChild(star);
+    }
+  </script>
+  
+  <main class="w-full max-w-md flex flex-col items-center text-center space-y-5 relative z-10">
+   <h1 data-template-id="church-name" class="canva-text font-display animate-fade-up leading-tight text-2xl sm:text-3xl bg-gradient-to-r from-pink-200 via-rose-100 to-purple-200 bg-clip-text text-transparent">Igreja Evangélica Assembleia de Deus Missão em Mauriti-CE</h1>
+   <p data-template-id="bible-verse" class="canva-text animate-fade-up delay-1 italic text-sm opacity-90 mb-2">"Honra ao Senhor com os teus bens, e com as primícias de toda a tua renda; e se encherão os teus celeiros abundantemente, e trasbordarão de vinho os teus lagares." — Provérbios 3:9-10</p>
+   <div class="animate-fade-up delay-2">
+    <div id="qr-code-container" class="bg-white rounded-2xl p-4 inline-block shadow-lg"></div>
+   </div>
+   <div class="animate-fade-up delay-3 w-full">
+    <p data-template-id="pix-label" class="canva-text mb-2 font-medium text-sm text-pink-200">💰 Chave PIX - Copie e cole no seu banco</p>
+    <div class="flex items-center gap-2 bg-white/10 backdrop-blur border border-pink-300/30 rounded-lg p-3">
+     <code id="pix-key" data-template-id="pix-key-text" class="canva-text flex-1 text-xs break-all text-left" style="font-size: 10px; line-height: 1.3;">00020126470014br.gov.bcb.pix0125admissaomauriti@gmail.com5204000053039865802BR5925IGREJA EVANGELICA ASSEMBL6007MAURITI622605222EocowdrzlGOmNPGskTY1k6304ACDB</code>
+     <button id="copy-btn" data-template-id="copy-button" class="canva-button shrink-0 px-4 py-2 rounded-lg font-medium text-sm transition-transform hover:scale-105 bg-pink-600 hover:bg-pink-700 text-white">Copiar</button>
+    </div>
+    <div id="copy-feedback" class="text-green-300 text-xs mt-2 font-medium h-5" style="opacity:0;transition:opacity 0.3s;"></div>
+   </div>
+   <div class="animate-fade-up delay-4 w-full rounded-xl p-4 bg-white/5 backdrop-blur-sm" data-template-id="instagram-section">
+    <p data-template-id="instagram-cta" class="canva-text mb-2 font-medium text-sm text-pink-200">📱 Siga e acompanhe nossa missão</p>
+    <a href="https://www.instagram.com/iadm.missao?igsh=MTZqNDZ5ZnlvYmRmNg%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 text-white px-5 py-2 rounded-lg font-bold text-sm hover:scale-105 transition-transform"> <i data-lucide="instagram" style="width:18px;height:18px;"></i> <span>@iadm.missao</span> </a>
+    <p data-template-id="instagram-desc" class="canva-text mt-2 text-xs opacity-80">Participe, compartilhe e ajude a transformar vidas</p>
+   </div>
+   <p data-template-id="footer-text" class="canva-text animate-fade-up delay-5 text-xs opacity-60">Deus ama ao que dá com alegria</p>
+  </main>
+  
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast-notification">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <span id="toast-message">Chave PIX copiada!</span>
+  </div>
+  
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+        lucide.createIcons();
+        
+        // Show toast notification
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            
+            if (!toast) return;
+            
+            toastMessage.textContent = message;
+            
+            if (isError) {
+                toast.style.background = "linear-gradient(135deg, #ef4444, #dc2626)";
+            } else {
+                toast.style.background = "linear-gradient(135deg, #10b981, #059669)";
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+        
+        // Animate button on success
+        function animateButtonSuccess(btn) {
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Copiado!';
+            btn.style.background = '#10b981';
+            btn.style.transform = 'scale(1.05)';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                btn.style.transform = '';
+            }, 1500);
+        }
+
+        // QR Code generation
+        setTimeout(() => {
+            const container = document.getElementById('qr-code-container');
+            if (!container.querySelector('canvas') && !container.querySelector('img')) {
+                new QRCode(container, {
+                    text: 'IGREJA EVANGELICA\nASSEMBLEIA DE DEUS\nMISSAO EM MAURITI\nCE',
+                    width: 220,
+                    height: 220,
+                    colorDark: '#000000',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }
+        }, 150);
+
+        // Copy PIX function with improved notification
+        function copyPix() {
+            const pixKeyElement = document.getElementById('pix-key');
+            const pixKey = pixKeyElement.textContent.trim();
+            const btn = document.getElementById('copy-btn');
+            const fb = document.getElementById('copy-feedback');
+            
+            navigator.clipboard.writeText(pixKey).then(() => {
+                // Show feedback
+                fb.textContent = '✓ Chave copiada!';
+                fb.style.opacity = '1';
+                
+                // Show toast notification
+                showToast('✓ Chave PIX copiada com sucesso!');
+                
+                // Animate button
+                btn.classList.add('btn-pulse');
+                animateButtonSuccess(btn);
+                
+                setTimeout(() => {
+                    btn.classList.remove('btn-pulse');
+                }, 300);
+                
+                setTimeout(() => { 
+                    fb.style.opacity = '0'; 
+                }, 2500);
+            }).catch(() => {
+                fb.textContent = '✗ Erro ao copiar';
+                fb.style.opacity = '1';
+                showToast('✗ Erro ao copiar. Tente novamente.', true);
+                setTimeout(() => { 
+                    fb.style.opacity = '0'; 
+                }, 2500);
+            });
+        }
+        
+        // Attach copy event to button
+        const copyBtn = document.getElementById('copy-btn');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', copyPix);
+        }
+    </script>
+ </body>
+</html>
